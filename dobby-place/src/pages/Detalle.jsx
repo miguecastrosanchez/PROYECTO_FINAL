@@ -1,3 +1,4 @@
+import ProductImage from "../components/ProductImage";
 
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -79,7 +80,7 @@ function Detalle() {
 
         {/* IMAGEN DE LA PUBLICACIÓN */}
         <div className="detalle-imagen">
-          <img
+          <ProductImage
             src={publicacion.imagen}
             alt={publicacion.titulo}
           />

@@ -103,7 +103,7 @@ function Navbar() {
             </Link>
 
             <span className="nav-nombre">
-              {usuario.nombre || usuario.email}
+              {usuario.nombre?.trim().split(/\s+/)[0] || "Mi perfil"}
             </span>
 
             <Link
