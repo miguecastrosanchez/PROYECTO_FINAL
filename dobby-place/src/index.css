@@ -284,6 +284,17 @@ main.home-editorial {
 /* Catálogo y fichas compartidas */
 .catalogo-cabecera { margin-bottom: 30px; }
 .catalogo-cabecera p { margin: 0; }
+.catalogo-cabecera h1 span { color: var(--rose-text); }
+.catalogo-cabecera .catalogo-contador {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--rose-light);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
 
 .filtros {
   display: flex;
@@ -349,6 +360,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .product-card:hover, .product-card:focus-within { border-color: var(--rose); }
 
 .product-foto {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: 9px 9px 0 0;
@@ -383,6 +395,13 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 }
 
 .product-categoria {
+  position: absolute;
+  inset: 10px auto auto 10px;
+  max-width: calc(100% - 20px);
+  padding: 5px 8px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  background: var(--paper);
   color: var(--rose-text);
   font-size: 11px;
   font-weight: 700;
@@ -438,7 +457,39 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .acciones-publicacion > * { flex: 1; }
 
 /* Detalle */
-.detalle-ruta { margin: 0 0 26px; padding-bottom: 15px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.detalle-editorial-ruta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 26px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.detalle-categoria, .detalle-etiqueta {
+  color: var(--rose-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.detalle-categoria { display: block; margin-bottom: 10px; text-transform: uppercase; }
+.detalle-atributos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.detalle-atributos > div { display: grid; gap: 5px; }
+.detalle-atributos span, .detalle-firma { color: var(--muted); font-size: 12px; }
+.detalle-ayuda, .detalle-firma { text-align: center; }
+.detalle-descripcion h3 { font-size: 14px; }
 .detalle-contenedor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 70px); }
 .detalle-imagen .product-imagen { max-height: 650px; border: 1px solid var(--line); border-radius: 10px; }
 .detalle-informacion { overflow-wrap: anywhere; }

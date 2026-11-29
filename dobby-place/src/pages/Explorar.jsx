@@ -24,8 +24,13 @@ function Explorar() {
   return (
     <main className="explorar-page">
       <header className="catalogo-cabecera">
-        <h1>Explora a tu ritmo.</h1>
-        <p>Encuentra ropa cómoda para moverte con tu mascota.</p>
+        <h1>Explora a <span>tu ritmo.</span></h1>
+        <p>Prendas cómodas, ligeras y con estilo para acompañarte en cada aventura.</p>
+        {!cargandoProductos && !errorProductos && (
+          <p className="catalogo-contador" role="status">
+            {publicacionesFiltradas.length} {publicacionesFiltradas.length === 1 ? "prenda" : "prendas"}
+          </p>
+        )}
       </header>
 
       <div id="categorias" ref={filtros} tabIndex={-1} className="filtros" role="group" aria-label="Categorías">
