@@ -74,8 +74,10 @@ main a { color: var(--ink); text-underline-offset: .22em; }
   width: 100%;
 }
 
-/* Dos recortes del mismo logo acercan el perro al techo. */
-.logo-techo {
+/* El techo pequeño se superpone a la cabeza del perro. */
+.logo-icono .logo-techo {
+  inset: 16% auto auto 4%;
+  width: 36%;
   clip-path: polygon(0 0, 100% 0, 100% 45%, 42% 42%, 31% 39%, 25% 36%, 16% 36%, 7% 44%, 0 45%);
 }
 
