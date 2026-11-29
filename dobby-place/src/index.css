@@ -59,7 +59,30 @@ main a { color: var(--ink); text-underline-offset: .22em; }
 }
 
 .logo { gap: 4px; width: max-content; color: var(--ink); text-decoration: none; }
-.logo-icono { width: 65px; height: 58px; object-fit: contain; }
+.logo-icono {
+  position: relative;
+  width: 65px;
+  aspect-ratio: 695 / 480;
+  overflow: hidden;
+  flex: none;
+}
+
+.logo-icono img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+}
+
+/* Dos recortes del mismo logo acercan el perro al techo. */
+.logo-techo {
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 42% 42%, 31% 39%, 25% 36%, 16% 36%, 7% 44%, 0 45%);
+}
+
+.logo-perro {
+  transform: translateY(-7%);
+  clip-path: polygon(0 46%, 7% 44%, 16% 37%, 25% 37%, 31% 40%, 42% 44%, 100% 46%, 100% 100%, 0 100%);
+}
 .logo-texto { font-size: 23px; font-weight: 900; letter-spacing: -.8px; }
 .logo-texto span { color: var(--rose); }
 .navbar-links { justify-content: center; gap: 30px; }
@@ -513,7 +536,12 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .formulario-publicar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .campo-formulario { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .campo-ancho, .formulario-publicar-grid > :is(button, .mensaje-error) { grid-column: 1 / -1; }
-.formulario-auth { max-width: 530px; }
+.auth-page { text-align: center; }
+.formulario-auth {
+  width: min(100%, 530px);
+  margin-inline: auto;
+  text-align: start;
+}
 .formulario-publicar label, .formulario-auth label { font-size: 14px; font-weight: 700; }
 .formulario-publicar > label, .formulario-auth label { margin-top: 5px; }
 
@@ -556,6 +584,36 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   color: #852c3d;
 }
 
+@supports (appearance: base-select) {
+  .formulario-publicar select,
+  .formulario-publicar select::picker(select) {
+    appearance: base-select;
+  }
+
+  .formulario-publicar select::picker-icon { display: none; }
+
+  .formulario-publicar select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--rose);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .formulario-publicar option {
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+
+  .formulario-publicar option:checked { background: var(--rose-light); }
+  .formulario-publicar option:is(:hover, :focus-visible) {
+    background: var(--rose);
+    color: var(--ink);
+  }
+}
+
 @media (forced-colors: active) {
   .formulario-publicar select { appearance: auto; background-image: none; }
 }
@@ -569,7 +627,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .navbar-dobby { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .navbar-links { grid-column: 1 / -1; grid-row: 2; gap: 20px; }
   .navbar-usuarios { grid-column: 2; grid-row: 1; }
-  .logo-icono { width: 52px; height: 46px; }
+  .logo-icono { width: 52px; }
   .logo-texto { font-size: 19px; }
 
   main.home-editorial { padding-inline: 4%; }
@@ -606,7 +664,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 
 @media (max-width: 480px) {
   .navbar-dobby { padding-inline: 3%; }
-  .logo-icono { width: 36px; height: 40px; }
+  .logo-icono { width: 36px; }
   .logo-texto { font-size: 16px; }
   .navbar-usuarios { gap: 3px; }
   .nav-icono, .nav-publicar { width: 32px; height: 36px; }

@@ -65,11 +65,10 @@ function Navbar() {
 
       {/* IDENTIDAD */}
       <Link to="/" className="logo" aria-label="DOBBY PLACE - Inicio">
-        <img
-          src="/assets/logo-dobby.png"
-          alt=""
-          className="logo-icono"
-        />
+        <span className="logo-icono" aria-hidden="true">
+          <img src="/assets/logo-dobby.png" alt="" className="logo-perro" />
+          <img src="/assets/logo-dobby.png" alt="" className="logo-techo" />
+        </span>
 
         <span className="logo-texto">
           DOBBY<span>PLACE.</span>
