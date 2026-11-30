@@ -53,45 +53,75 @@ function Carrito() {
   if (pedido) {
     return (
       <main className="carrito-page">
-        <h1>Pedido registrado</h1>
-        <p role="status">Pedido #{pedido.id} · ${Number(pedido.total).toLocaleString("es-CL")} CLP</p>
-        <p>Tu pedido quedó guardado. La tienda aún no procesa pagos en línea.</p>
-        <Link className="boton-contactar" to="/explorar">Seguir explorando</Link>
+        <section className="carrito-mensaje" aria-labelledby="pedido-confirmado">
+          <span className="carrito-etiqueta">Pedido #{pedido.id}</span>
+          <h1 id="pedido-confirmado">Pedido registrado</h1>
+          <p className="carrito-monto" role="status">${Number(pedido.total).toLocaleString("es-CL")} CLP</p>
+          <p>Tu pedido quedó guardado. La tienda aún no procesa pagos en línea.</p>
+          <Link className="boton-contactar" to="/explorar">Seguir explorando</Link>
+        </section>
       </main>
     );
   }
 
   return (
     <main className="carrito-page">
-      <h1>Mi carrito</h1>
-      <p>Revisa las prendas antes de confirmar tu pedido.</p>
+      <header className="carrito-encabezado">
+        <div>
+          <h1>Mi carrito</h1>
+          <p>Revisa tus prendas antes de confirmar el pedido.</p>
+        </div>
+        <Link to="/explorar">Volver a explorar <span aria-hidden="true">→</span></Link>
+      </header>
+
       {cargandoProductos && <p role="status">Cargando prendas...</p>}
       {(error || errorProductos) && <p role="alert" className="mensaje-error">{error || errorProductos}</p>}
       {!cargandoProductos && !errorProductos && (prendas.length ? (
-        <>
-          <ul className="carrito-lista" aria-label="Prendas en el carrito">
-            {prendas.map(prenda => (
-              <li key={prenda.id}>
-                {prenda.titulo ? <ProductImage src={prenda.imagen} alt={prenda.titulo} /> : <span />}
-                <div>
-                  {prenda.titulo ? <Link to={`/detalle/${prenda.id}`}>{prenda.titulo}</Link> : <strong>Publicación eliminada</strong>}
-                  <p>{noDisponible(prenda) ? "Ya no está disponible" : `$${prenda.precio.toLocaleString("es-CL")} CLP`}</p>
-                </div>
-                <button className="boton-favorito" type="button" disabled={enviando}
-                  aria-label={`Quitar ${prenda.titulo || "publicación eliminada"}`} onClick={() => quitar(prenda.id)}>
-                  Quitar
-                </button>
-              </li>
-            ))}
-          </ul>
-          <section className="carrito-total" aria-label="Resumen del pedido">
-            <strong>Total: ${total.toLocaleString("es-CL")} CLP</strong>
+        <div className="carrito-contenedor">
+          <section className="carrito-prendas" aria-labelledby="carrito-prendas-titulo">
+            <h2 id="carrito-prendas-titulo">{prendas.length} {prendas.length === 1 ? "prenda" : "prendas"}</h2>
+            <ul className="carrito-lista">
+              {prendas.map(prenda => (
+                <li key={prenda.id}>
+                  {prenda.titulo && (
+                    <Link to={`/detalle/${prenda.id}`} className="carrito-foto" aria-label={`Ver ${prenda.titulo}`}>
+                      <ProductImage src={prenda.imagen} alt={prenda.titulo} />
+                    </Link>
+                  )}
+                  <div className="carrito-prenda-info">
+                    {prenda.titulo ? <Link to={`/detalle/${prenda.id}`}>{prenda.titulo}</Link> : <strong>Publicación eliminada</strong>}
+                    {prenda.talla && <p>Talla {prenda.talla} · 1 unidad</p>}
+                    <p className="carrito-prenda-precio">
+                      {prenda.vendida ? "Vendida" : noDisponible(prenda) ? "No disponible" : `$${prenda.precio.toLocaleString("es-CL")} CLP`}
+                    </p>
+                  </div>
+                  <button type="button" className="carrito-quitar" disabled={enviando}
+                    aria-label={`Quitar ${prenda.titulo || "publicación eliminada"}`} onClick={() => quitar(prenda.id)}>
+                    Quitar
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="carrito-resumen" aria-labelledby="carrito-resumen-titulo">
+            <h2 id="carrito-resumen-titulo">Resumen del pedido</h2>
+            <div className="carrito-total">
+              <span>Total</span>
+              <strong>${total.toLocaleString("es-CL")} CLP</strong>
+            </div>
             <button type="button" className="boton-contactar" onClick={comprar} disabled={!puedeComprar || enviando}>
               {enviando ? "Confirmando..." : "Confirmar pedido"}
             </button>
+            <p>{puedeComprar ? "El pedido se registra sin cobro en línea." : "Quita las prendas no disponibles para poder confirmar."}</p>
           </section>
-        </>
-      ) : <p className="estado-vacio">Tu carrito está vacío. <Link to="/explorar">Explorar prendas</Link></p>)}
+        </div>
+      ) : (
+        <section className="carrito-mensaje" aria-labelledby="carrito-vacio">
+          <h2 id="carrito-vacio">Tu carrito está vacío</h2>
+          <Link className="boton-contactar" to="/explorar">Explorar prendas</Link>
+        </section>
+      ))}
     </main>
   );
 }

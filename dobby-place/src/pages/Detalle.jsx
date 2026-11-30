@@ -145,9 +145,10 @@ function Detalle() {
           </div>
 
           {publicacion.vendida || propia ? (
-            <p>{publicacion.vendida ? "Prenda vendida" : "Esta publicación es tuya."}</p>
+            publicacion.vendida ? <p className="detalle-vendida">Prenda vendida</p> : <p>Esta publicación es tuya.</p>
           ) : (
             <div className="detalle-compra">
+              <p className="detalle-disponibilidad">1 unidad disponible</p>
               <button type="button" className="boton-contactar" disabled={cargandoSesion} onClick={() => manejarCarrito(true)}>
                 Comprar
               </button>
