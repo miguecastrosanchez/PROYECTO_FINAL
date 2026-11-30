@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { destinoCompra } from "../services/destinoCompra";
 
 function Registro() {
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const destino = destinoCompra(state);
   const { registrar } = useAuth();
   const [form, setForm] = useState({ nombre: "", email: "", lugar: "", password: "", repetirPassword: "" });
   const [error, setError] = useState("");
@@ -13,7 +16,7 @@ function Registro() {
     e.preventDefault(); setError("");
     if (form.password !== form.repetirPassword) { setError("Las contraseñas no coinciden."); return; }
     setEnviando(true);
-    try { await registrar(form); navigate("/login", { replace: true }); }
+    try { await registrar(form); navigate("/login", { replace: true, state: { destino } }); }
     catch (err) { setError(err.message); }
     finally { setEnviando(false); }
   };
@@ -21,7 +24,7 @@ function Registro() {
   return (
     <main className="auth-page">
       <h1>Crear cuenta</h1>
-      <p>Únete a DOBBY PLACE y comparte prendas con la comunidad.</p>
+      <p>{destino ? "Crea una cuenta para comprar en Dobby Place." : "Únete a DOBBY PLACE y comparte prendas con la comunidad."}</p>
       <form className="formulario-auth" onSubmit={manejarRegistro}>
         <label htmlFor="nombre">Nombre</label>
         <input id="nombre" name="nombre" value={form.nombre} onChange={cambio} placeholder="Tu nombre" required />
@@ -35,7 +38,7 @@ function Registro() {
         <input id="repetir-password" name="repetirPassword" type="password" autoComplete="new-password" minLength={8} value={form.repetirPassword} onChange={cambio} required />
         {error && <p className="mensaje-error" role="alert">{error}</p>}
         <button type="submit" className="boton-contactar" disabled={enviando}>{enviando ? "Registrando..." : "Crear cuenta"}</button>
-        <p className="auth-footer">¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link></p>
+        <p className="auth-footer">¿Ya tienes cuenta? <Link to="/login" state={{ destino }}>Iniciar sesión</Link></p>
       </form>
     </main>
   );

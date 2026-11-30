@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import Perfil from "./pages/Perfil";
 import Publicar from "./pages/Publicar";
 import Editar from "./pages/Editar";
+import Carrito from "./pages/Carrito";
 
 function App() {
   return (
@@ -48,6 +49,7 @@ function App() {
         />
 
         {/* RUTAS PRIVADAS */}
+        <Route path="/carrito" element={<PrivateRoute crearCuenta><Carrito /></PrivateRoute>} />
         <Route
           path="/perfil"
           element={

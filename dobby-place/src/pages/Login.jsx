@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { destinoCompra } from "../services/destinoCompra";
 
 function Login() {
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const destino = destinoCompra(state);
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,7 +17,7 @@ function Login() {
     e.preventDefault(); setError(""); setEnviando(true);
     try {
       await login(email, password);
-      navigate("/perfil", { replace: true });
+      navigate(destino || "/perfil", { replace: true });
     } catch (err) { setError(err.message); }
     finally { setEnviando(false); }
   };
@@ -30,7 +33,7 @@ function Login() {
         <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Tu contraseña" required />
         {error && <p role="alert" className="mensaje-error">{error}</p>}
         <button type="submit" className="boton-contactar" disabled={enviando}>{enviando ? "Ingresando..." : "Iniciar sesión"}</button>
-        <p className="auth-footer">¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link></p>
+        <p className="auth-footer">¿No tienes cuenta? <Link to="/registro" state={{ destino }}>Crear cuenta</Link></p>
       </form>
     </main>
   );

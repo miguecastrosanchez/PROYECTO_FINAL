@@ -5,11 +5,13 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 
 import { useProducts } from "../context/ProductsContext";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/cart";
 
 function Detalle() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { usuario } = useAuth();
+  const { usuario, cargandoSesion } = useAuth();
+  const { ids, agregar } = useCart();
 
   const {
     publicaciones,
@@ -48,6 +50,24 @@ function Detalle() {
         <Link to="/explorar">Volver a explorar</Link>
       </main>
     );
+  }
+
+  const propia = publicacion.usuarioId === Number(usuario?.id);
+  const enCarrito = ids.includes(publicacion.id);
+
+  function manejarCarrito(comprar) {
+    if (!usuario) {
+      navigate("/registro", { state: { destino: `/detalle/${publicacion.id}` } });
+      return;
+    }
+    if (publicacion.vendida || propia) return;
+    if (!enCarrito && ids.length >= 30) {
+      setError("El carrito admite hasta 30 prendas.");
+      return;
+    }
+    setError("");
+    agregar(publicacion.id);
+    if (comprar) navigate("/carrito");
   }
 
   const manejarFavorito = async () => {
@@ -123,6 +143,19 @@ function Detalle() {
             <h3>DESCRIPCIÓN</h3>
             <p>{publicacion.descripcion}</p>
           </div>
+
+          {publicacion.vendida || propia ? (
+            <p>{publicacion.vendida ? "Prenda vendida" : "Esta publicación es tuya."}</p>
+          ) : (
+            <div className="detalle-compra">
+              <button type="button" className="boton-contactar" disabled={cargandoSesion} onClick={() => manejarCarrito(true)}>
+                Comprar
+              </button>
+              <button type="button" className="boton-favorito" disabled={cargandoSesion || enCarrito} onClick={() => manejarCarrito(false)}>
+                {enCarrito ? "Agregada al carrito" : "Agregar al carrito"}
+              </button>
+            </div>
+          )}
 
           {error && (
             <p role="alert" className="mensaje-error">
