@@ -1,3 +1,4 @@
+import ProductImage from "../components/ProductImage";
 
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -6,132 +7,153 @@ import { useProducts } from "../context/ProductsContext";
 import { useAuth } from "../context/AuthContext";
 
 function Detalle() {
-  // Obtener el ID desde la URL
   const { id } = useParams();
-
-  // Navegación mediante React Router
   const navigate = useNavigate();
-
-  // Obtener el usuario autenticado
   const { usuario } = useAuth();
 
-  // Obtener publicaciones y favoritos del contexto
   const {
     publicaciones,
     agregarFavorito,
     quitarFavorito,
-    esFavorito, cargandoProductos, errorProductos,
+    esFavorito,
+    cargandoProductos,
+    errorProductos,
   } = useProducts();
 
-  // Buscar la publicación seleccionada
+  const [error, setError] = useState("");
+  const [guardando, setGuardando] = useState(false);
+
   const publicacion = publicaciones.find(
     (item) => item.id === Number(id)
   );
 
-  const [error, setError] = useState("");
-  const [guardando, setGuardando] = useState(false);
-  if (cargandoProductos) return <main><p>Cargando publicación...</p></main>;
-  if (errorProductos) return <main><p role="alert">{errorProductos}</p></main>;
+  if (cargandoProductos) {
+    return <main><p>Cargando publicación...</p></main>;
+  }
 
-  // Si la publicación no existe
-  if (!publicacion) {
+  if (errorProductos) {
     return (
       <main>
-        <h1>Publicación no encontrada</h1>
-
-        <Link to="/explorar">
-          Volver a explorar
-        </Link>
+        <p role="alert" className="mensaje-error">
+          {errorProductos}
+        </p>
       </main>
     );
   }
 
-  // Agregar o quitar una publicación de favoritos
+  if (!publicacion) {
+    return (
+      <main>
+        <h1>Publicación no encontrada</h1>
+        <Link to="/explorar">Volver a explorar</Link>
+      </main>
+    );
+  }
+
   const manejarFavorito = async () => {
-    // Si no hay sesión, ir al Login
     if (!usuario) {
       navigate("/login");
       return;
     }
 
-    // Comprobar si ya está en favoritos
-    setError(""); setGuardando(true);
+    setError("");
+    setGuardando(true);
+
     try {
-      if (esFavorito(publicacion.id)) await quitarFavorito(publicacion.id);
-      else await agregarFavorito(publicacion.id);
-    } catch (err) { setError(err.message); }
-    finally { setGuardando(false); }
+      if (esFavorito(publicacion.id)) {
+        await quitarFavorito(publicacion.id);
+      } else {
+        await agregarFavorito(publicacion.id);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setGuardando(false);
+    }
   };
 
   return (
     <main className="detalle-page">
 
-      {/* RUTA DE NAVEGACIÓN */}
-      <p className="detalle-ruta">
-        <Link to="/explorar">Explorar</Link>
-        {" / "}
-        {publicacion.categoria}
-        {" / "}
-        {publicacion.titulo}
-      </p>
+      <div className="detalle-editorial-ruta">
+        <Link to="/explorar">← VOLVER A EXPLORAR</Link>
+        <span>DOBBY PLACE / COLECCIÓN</span>
+      </div>
 
       <div className="detalle-contenedor">
 
-        {/* IMAGEN DE LA PUBLICACIÓN */}
+        {/* FOTOGRAFÍA */}
         <div className="detalle-imagen">
-          <img
+          <ProductImage
             src={publicacion.imagen}
             alt={publicacion.titulo}
           />
         </div>
 
-        {/* INFORMACIÓN DE LA PUBLICACIÓN */}
-        <div className="detalle-informacion">
+        {/* INFORMACIÓN */}
+        <section className="detalle-informacion">
+
+          <p className="detalle-etiqueta">
+            ESTILO · MOVIMIENTO · COMUNIDAD
+          </p>
+
+          <span className="detalle-categoria">
+            {publicacion.categoria}
+          </span>
 
           <h1>{publicacion.titulo}</h1>
 
-          <h2>
-            ${publicacion.precio.toLocaleString("es-CL")}
+          <h2 className="detalle-precio">
+            ${Number(publicacion.precio).toLocaleString("es-CL")}
           </h2>
 
-          <p>
-            <strong>Categoría:</strong>{" "}
-            {publicacion.categoria}
-          </p>
+          <div className="detalle-atributos">
+            <div>
+              <span>TALLA</span>
+              <strong>{publicacion.talla}</strong>
+            </div>
 
-          <p>
-            <strong>Talla:</strong>{" "}
-            {publicacion.talla}
-          </p>
+            <div>
+              <span>UBICACIÓN</span>
+              <strong>{publicacion.lugar || "No informada"}</strong>
+            </div>
+          </div>
 
-          <hr />
+          <div className="detalle-descripcion">
+            <h3>DESCRIPCIÓN</h3>
+            <p>{publicacion.descripcion}</p>
+          </div>
 
-          <p>{publicacion.descripcion}</p>
+          {error && (
+            <p role="alert" className="mensaje-error">
+              {error}
+            </p>
+          )}
 
-          {/* CONTACTAR AL VENDEDOR */}
-          <button
-            type="button"
-            className="boton-contactar"
-            disabled
-            title="Funcionalidad pendiente de implementar"
-          >
-            Contactar al vendedor
-          </button>
-
-          {error && <p role="alert" className="mensaje-error">{error}</p>}
-          {/* GUARDAR O QUITAR FAVORITOS */}
           <button
             type="button"
             className="boton-favorito"
             onClick={manejarFavorito}
             disabled={guardando}
           >
-            {esFavorito(publicacion.id)
-              ? "♥ Quitar de favoritos"
-              : "♡ Guardar en favoritos"}
+            {guardando
+              ? "GUARDANDO..."
+              : esFavorito(publicacion.id)
+                ? "♥ QUITAR DE FAVORITOS"
+                : "♡ GUARDAR EN FAVORITOS"}
           </button>
 
-        </div>
+          <p className="detalle-ayuda">
+            {usuario
+              ? "Guarda tus prendas favoritas para encontrarlas en tu perfil."
+              : "Inicia sesión para guardar tus prendas favoritas."}
+          </p>
+
+          <p className="detalle-firma">
+            DOBBY PLACE — IQUIQUE, CHILE
+          </p>
+
+        </section>
       </div>
     </main>
   );
