@@ -7,6 +7,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { ProductsProvider } from "./context/ProductsContext";
+import CartProvider from "./context/CartProvider";
 
 import "./index.css";
 
@@ -17,7 +18,9 @@ ReactDOM.createRoot(
     <BrowserRouter>
       <AuthProvider>
         <ProductsProvider>
-          <App />
+          <CartProvider>
+            <App />
+          </CartProvider>
         </ProductsProvider>
       </AuthProvider>
     </BrowserRouter>

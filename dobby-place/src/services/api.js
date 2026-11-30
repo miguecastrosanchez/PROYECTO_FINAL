@@ -40,6 +40,7 @@ export function mapearPublicacion(p) {
     lugar: p.place,
     imagen: p.image_url || imagenPorDefecto,
     vendedor: p.seller_name || "",
+    vendida: p.sold === true,
   };
 }
 
