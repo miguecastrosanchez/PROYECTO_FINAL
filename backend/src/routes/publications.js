@@ -2,7 +2,7 @@ const router = require("express").Router();
 const pool = require("../config/db");
 const { verificarToken } = require("../middlewares/auth");
 
-const columns = "p.id, p.usuario_id, p.titulo AS title, p.descripcion AS description, p.precio AS price, p.categoria AS category, p.talla AS size, p.lugar AS place, p.imagen_url AS image_url";
+const columns = "p.id, p.usuario_id, p.titulo AS title, p.descripcion AS description, p.precio AS price, p.categoria AS category, p.talla AS size, p.lugar AS place, p.imagen_url AS image_url, EXISTS (SELECT 1 FROM pedido_prendas d WHERE d.publicacion_id = p.id) AS sold";
 const idValido = (value) => /^[1-9]\d*$/.test(String(value)) && Number.isSafeInteger(Number(value));
 const camposPermitidos = ["title", "description", "price", "category", "size", "place", "image_url"];
 const mapeo = { title: "titulo", description: "descripcion", price: "precio", category: "categoria", size: "talla", place: "lugar", image_url: "imagen_url" };

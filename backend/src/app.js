@@ -14,6 +14,7 @@ app.use("/api/auth", require("./routes/auth"));
 app.use("/api/users", require("./routes/users"));
 app.use("/api/publications", require("./routes/publications"));
 app.use("/api/favorites", require("./routes/favorites"));
+app.use("/api/orders", require("./routes/orders"));
 app.use(rutaNoEncontrada);
 app.use(manejarErrores);
 
