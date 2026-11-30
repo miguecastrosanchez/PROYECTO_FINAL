@@ -92,16 +92,16 @@ function Navbar() {
 
       {/* SESIÓN */}
       <div className="navbar-usuarios">
-        <Link to="/carrito" className="nav-icono nav-carrito" aria-label={`Carrito${ids.length ? `, ${ids.length} ${ids.length === 1 ? "prenda" : "prendas"}` : ""}`} title="Carrito">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 5h4l3 15h15l3-11H8" />
-            <circle cx="13" cy="26" r="2" />
-            <circle cx="23" cy="26" r="2" />
-          </svg>
-          {ids.length > 0 && <span aria-hidden="true">{ids.length}</span>}
-        </Link>
         {usuario ? (
           <>
+            <Link to="/carrito" className="nav-icono nav-carrito" aria-label={`Carrito${ids.length ? `, ${ids.length} ${ids.length === 1 ? "prenda" : "prendas"}` : ""}`} title="Carrito">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 5h4l3 15h15l3-11H8" />
+                <circle cx="13" cy="26" r="2" />
+                <circle cx="23" cy="26" r="2" />
+              </svg>
+              {ids.length > 0 && <span aria-hidden="true">{ids.length}</span>}
+            </Link>
             <Link
               to="/publicar"
               className="nav-publicar"

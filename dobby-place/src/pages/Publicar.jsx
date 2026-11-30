@@ -79,7 +79,7 @@ function Publicar() {
       <h1>Publicar una prenda</h1>
 
       <p>
-        Comparte ropa cómoda con la comunidad DOBBY PLACE.
+        Cada publicación corresponde a una prenda. Cuando se compra, queda marcada como vendida.
       </p>
 
       <form
