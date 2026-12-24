@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 // COMPONENTES
 import Navbar from "./components/Navbar";
 import PrivateRoute from "./components/PrivateRoute";
+import sparkByUsLogo from "./assets/sparkbyus-logo-light.svg";
 
 // PÁGINAS
 import Home from "./pages/Home";
@@ -89,6 +90,12 @@ function App() {
         />
 
       </Routes>
+
+      {/* FIRMA DEL DESARROLLADOR */}
+      <footer className="firma-desarrollador">
+        <span>Diseñado por</span>
+        <img src={sparkByUsLogo} alt="SparkByUs" width="180" height="31" loading="lazy" />
+      </footer>
     </>
   );
 }

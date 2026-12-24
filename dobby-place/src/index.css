@@ -835,3 +835,17 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .navbar-usuarios { gap: 2px; }
   .navbar-usuarios :is(.nav-icono, .nav-publicar) { width: 28px; }
 }
+
+/* Firma del desarrollador */
+.firma-desarrollador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 26px 5%;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.firma-desarrollador img { width: 180px; height: auto; }
